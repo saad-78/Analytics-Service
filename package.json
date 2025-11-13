@@ -1,0 +1,29 @@
+{
+  "name": "analytics-service",
+  "version": "1.0.0",
+  "description": "High-performance analytics event ingestion system",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "setup": "node scripts/setup-db.js",
+    "ingestion": "node src/ingestion/server.js",
+    "processor": "node src/processor/worker.js",
+    "reporting": "node src/reporting/server.js",
+    "dev:ingestion": "nodemon src/ingestion/server.js",
+    "dev:processor": "nodemon src/processor/worker.js",
+    "dev:reporting": "nodemon src/reporting/server.js"
+  },
+  "keywords": ["analytics", "event-tracking", "bull-queue"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "bull": "^4.16.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.1",
+    "express-validator": "^7.2.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}
